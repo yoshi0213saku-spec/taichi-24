@@ -34,12 +34,12 @@ input{width:100%;height:44px;accent-color:#ff7a4d}
 .side{display:grid;gap:5px;font-size:14px;line-height:1.35}
 .bar{display:flex;height:20px;border:2px solid #fdf3df}.bar i{background:#ff7a4d}.bar b{flex:1;background:#7fc4c0}
 .ends{display:grid;gap:3px}.ends span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:#ff7a4d}.ends #fl::before{background:#7fc4c0}
-small{font-size:14px;color:#c9dcd6;display:block}.info{display:grid;gap:8px;align-content:start}
+small{font-size:14px;color:#c9dcd6;display:block}#pts{list-style:none;margin:0;padding:0;display:grid;gap:8px}#pts li{border-left:5px solid #2f5a61;padding:2px 0 2px 11px;line-height:1.5;color:#c9dcd6}#pts b{display:block;font-size:17px;line-height:1.4;color:#fdf3df}#pts li.on{border-color:#ff7a4d;color:#fdf3df}#pts .on b{color:#ff9a75}.info a{order:9}.info{display:grid;gap:8px;align-content:start}
 @media(max-width:759px){main{padding:8px 12px 16px;gap:8px}h1{font-size:19px}.foot{grid-template-columns:60% 1fr;gap:8px}.side{gap:4px;line-height:1.3}.bar{height:18px}.ends{gap:2px}
 #cap{min-height:0;padding:6px 12px;font-size:14px;line-height:1.42}#cap h2{font-size:17px}#cx{min-height:3lh}
 #steps{gap:6px}#steps button,.row button{min-height:44px;padding:3px;font-size:15px}.ctrl label{min-height:40px;margin-top:2px}.ctrl input{height:40px}}
 @media(min-width:760px) and (min-height:521px){main{padding:24px;grid-template-columns:1fr 1fr;gap:14px 24px;grid-template-areas:"h h" "v v" "c c" "s s" "k f" "i f";grid-template-rows:repeat(5,auto) 1fr}header{grid-area:h}.views{grid-area:v}#cap{grid-area:c}#steps{grid-area:s;grid-template-columns:repeat(6,1fr)}#steps.s7{grid-template-columns:repeat(7,1fr)}#steps.s7 button:nth-child(n){grid-column:auto}.ctrl{grid-area:k}.info{grid-area:i}
-.foot{grid-area:f;grid-template-columns:1fr;align-items:start}.foot h2{display:block}.side{font-size:16px;gap:8px}.bar{height:28px}.ends{display:flex;justify-content:space-between}}
+.foot{grid-area:f;grid-template-columns:1fr;align-items:start;align-content:start}.foot h2{display:block}.side{font-size:16px;gap:8px}.bar{height:28px}.ends{display:flex;justify-content:space-between}}
 @media(orientation:landscape) and (max-height:520px){main{padding:8px 12px;gap:12px;max-width:none;grid-template-columns:58% 1fr;align-items:start}h1{display:none}header{grid-column:1/-1}.md{max-width:none}.a,.b{display:grid;gap:8px}.a{position:sticky;top:8px}
 .views{grid-template-columns:repeat(2,min(50% - 4px,72svh))}.views.zoom{grid-template-columns:min(100%,92svh)}
 #cap{min-height:0;padding:5px 10px;font-size:14px;line-height:1.4}#cap h2{font-size:17px}#steps button,.row button{font-size:15px;min-height:44px;padding:4px}#steps{gap:6px}.foot{grid-template-columns:55% 1fr}.side{font-size:13px}}
@@ -65,13 +65,23 @@ small{font-size:14px;color:#c9dcd6;display:block}.info{display:grid;gap:8px;alig
 </section>
 <div class="info">
 <a href="index.html">← 24式の目次へ戻る</a>
-<small>解説の左右は、本人から見た向きです。「送る」を押すと、つま先が着いた姿勢から弓歩の完成まで動いて止まります。「通し」は1回目から2回目まで続けて動きます。</small>
-<small>側面は、本人の左側から見た姿です。正面か側面の画面を押すと、大きくなります。もう一度押すと2画面に戻ります。</small>
-<small>足の図は真上から見た形で、下が正面です。塗った所と「全体・かかと・つま先」の文字が床に着いている部分、丸は体重の中心です。点線は、動かした足のもとの位置です。歩幅、体重の割合、細かな角度は目安です。</small>
+<h2>ポイント</h2>
+<ul id="pts">
+<li><b>軸足を保つ</b>足裏が着ききるまで、体重を移さない。腰も動かさない。</li>
+<li><b>手と足は同時</b>手と足は同時に始まり、同時に終わる（上下相随）。</li>
+<li><b>止まらずに送る</b>つま先が着いたら、弓歩が決まるまで途中で止めない。</li>
+<li><b>くわをゆるめて座る</b>上体は立てたまま。伸び上がらず、おしりを突き出さない。</li>
+<li><b>ひざとつま先は同じ向き</b>弓歩のひざは、つま先を越えない。後ろのひざは若干ゆるめる。</li>
+<li><b>ひじは背中より内側</b>ひじを後ろへ引かない。両腕は丸みを保つ。</li>
+<li><b>横の間は肩幅</b>両足を一直線の上に置かない。</li>
+<li><b>後ろのかかと</b>1回目は外へ蹴り出す。2回目は、はじめに45度開いてあるので蹴り出さない。</li>
+</ul>
 </div>
 </div>
 </main>
 <script>{
+// ポイントごとの、明るくする場面の番号
+const PT=[[[1, 2, 3], [1, 2, 3, 4]], [[1, 2, 4, 5], [2, 3, 5, 6]], [[4], [5]], [[0, 1], [0, 1]], [[5], [0, 2, 6]], [[5], [6]], [[2, 5], [3, 6]], [[4], [0, 5]]];
 const $=i=>document.getElementById(i),W=144,H=148,TAU=Math.PI*2,R=Math.PI/180;
 const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 const INK='#17303a',WHITE='#fffaf0',SH='#c3cfd6',SKIN='#f0b98d',PALM='#ffd9b3',SK2='#c98660',HAIR='#33323c',RED='#e8573a';
@@ -250,7 +260,7 @@ let t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,cur=-1
 $('md').innerHTML=MODES.map(m=>`<button>${m[0]}</button>`).join('');const MB=[...$('md').children];
 // いまの回（1回目・2回目）に合わせて、場面のボタンを出す
 const setPart=n=>{part=n;ST=SS[n];cur=-1;$('steps').className=n?'s7':'';$('steps').innerHTML=ST.map(s=>`<button>${s[2]}</button>`).join('');B=[...$('steps').children];B.forEach((b,j)=>b.onclick=()=>{t=ST[j][1];till=ST[j][5]||0;run=!!till;ui();show(till?j:-1)})};
-const show=(f=-1)=>{draw(t);plan(t);const u=real(t),n=u>=12?1:0;if(n!=part)setPart(n);let i=ST.length-1;while(i&&u<ST[i][0])i--;if(f>=0||till&&u<=ST[SEND()][0])i=SEND();if(i!=cur){cur=i;$('ct').textContent=ST[i][3];$('cx').textContent=ST[i][4];B.forEach((b,j)=>b.setAttribute('aria-current',j==i))}};
+const show=(f=-1)=>{draw(t);plan(t);const u=real(t),n=u>=12?1:0;if(n!=part)setPart(n);let i=ST.length-1;while(i&&u<ST[i][0])i--;if(f>=0||till&&u<=ST[SEND()][0])i=SEND();if(i!=cur){cur=i;[...$('pts').children].forEach((e,k)=>e.classList.toggle('on',PT[k][part].includes(i)));$('ct').textContent=ST[i][3];$('cx').textContent=ST[i][4];B.forEach((b,j)=>b.setAttribute('aria-current',j==i))}};
 const SEND=()=>ST.length-2; // 「送る」の番号
 const ui=()=>{$('play').setAttribute('aria-pressed',run&&!till);$('stop').setAttribute('aria-pressed',!run);MB.forEach((b,i)=>b.setAttribute('aria-pressed',MODES[i]==MD))};
 MB.forEach((b,i)=>b.onclick=()=>{MD=MODES[i];t=MD[1];till=0;run=true;ui();show()});
