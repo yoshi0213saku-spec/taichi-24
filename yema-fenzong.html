@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>野馬分鬃 1回目｜太極拳24式</title>
+<meta name="claude:search" content="24式太極拳「左右野馬分鬃」の1回目を、ドット絵の人物が正面と側面の2画面で同時に動いて見せるアニメのページ。場面ごとの短い解説、足の運びの図、体重の移動の棒が出る。一時停止、速さの調整、左右反転、場面ごとの停止ができる。背景は無地で床だけのレトロゲーム風。">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADABAMAAACg8nE0AAAAG1BMVEX/+vD/2bPDz9bwuY2Ps7HQj2joVzozMjwXMDr0KGObAAADQklEQVR42u2b0ZHqMAxF7zLbAC24BVpQC7SgFnAJ3hbUAi2oBVpwC7TwPnASJ+sQElhsvYGPnZ2BGXx8pStZMV+Ev33t8PmChdf3vTcPAC6GCQ7p78UoAV17kr1aDNMBALjSJ5MrRFEugQJHNb1FZNhNkwIwmAfdkmPUGwV9MvndXzBJ3CN01nSJiAxs0fneWz93Y+zPCb7ovpveNt9dZ5LlHAHgpO15keYFoVwOCPgx4Ka3pV+KAP36T03mge4zCX7HEJFgANA2NdhfeycqCCDxofXXJFDa43pbv84DnLAAUM2LssosPKkQ3fpDoXK0REBdAh8Any93EMCBtd3uGgJO/wsCvO93fR1AvTwYrAYxBRLg8088BlCtNxUAOBw6Bgm/PvIgQEUvYgjAKRfiZoB6BAyJgEcoz1ocQ1tv37tEOHjAAW4jQDUNuIscYdxMyWXhtAKgCS+CuBj68L/xqaGTftp5zsDWAFQkSPbDHoCLac3ED3USLWmQot+Vz88te5EUOGxOvNijzwFj45yYbb6oWiMgKWa1xZEa+/bzYLfsRDY1iHa8aHcvDVIQta3B9wNBxAafgMRJeXNsM5O7IDKXB9NqYLoeWPWi7uWDVQ242/SEwEy2CDSLmwAAItY6O+UOwVvNgwwhWPWiMYJJLxqKcLCpgfSG5FvXoPwEhAQMSXsfIuCg5iqa9Hvvner2+y0Va7Lvsxk8Hb+YiCJEBAFimL0vYuCE44MgnBcuJ7Tdm3p+/r5a7e6ajd6Qoq4Z8gbueBUzmQBJlTgA52OfF2qGQFgwIEC6E/MGhCoEBAFL6cgf1jtqHYJJHcjSYT1CvXrQT1pGavhgb1bBMupNPRmZF8Xs9sGkvSZ786IxgrcWRaw6Kcwr46gCAWEURKkl3ZwKNTSQaV+k/MRJs3oUaSEVDBDEychXn0B4PwFJobnW7W127SjSZw6YDT2NNXXCGXkpm/wVi+QS6PPKfH5JtPYLRl3dzI1SNrNFbsmgWiQYSWA1TId6zGqPgOQ/sIplCVzDBLkEjo1qEJ+ctdclGEug8+fOVgnyjuhlMfReDWRz1WqDYCyBLl78alADeazzca0SjCR4XQy9UwPBi9uJdxH8A3Gb8VvmMJCIAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#12343c;color:#fdf3df;color-scheme:dark;font:16px/1.6 "Zen Kaku Gothic New",sans-serif}
+h1,h2,button,figcaption,output{font-family:DotGothic16,"Zen Kaku Gothic New",monospace;font-weight:400}
+main{max-width:1000px;margin:auto;padding:16px;display:grid;gap:14px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.15;margin:0}
+h2{font-size:22px;line-height:1.3;margin:0}
+p{margin:0}
+button{min-height:48px;border:2px solid #fdf3df;background:none;color:inherit;font-size:17px;line-height:1.25;padding:6px 8px;cursor:pointer}
+button[aria-pressed=true]{background:#fdf3df;color:#12343c}
+:focus-visible{outline:3px solid #ff7a4d;outline-offset:2px}
+canvas{display:block;width:100%;image-rendering:pixelated;border:3px solid #fdf3df}
+.a,.b{display:contents}
+header{order:1;display:flex;justify-content:space-between;align-items:center;gap:10px}a{color:#fdf3df;font-family:DotGothic16,monospace}header a{padding:4px 0 4px 12px;white-space:nowrap}.info a{padding:10px 0}.views{order:2}.foot{order:3}#cap{order:4}#steps{order:5}.ctrl{order:6}.info{order:7}
+figure{margin:0;position:relative;cursor:zoom-in}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.views figcaption{position:absolute;left:3px;top:3px;background:#12343c;font-size:14px;line-height:1.4;padding:1px 7px}
+.views.zoom{grid-template-columns:min(100%,72svh);justify-content:center}.zoom figure:not(.on){display:none}.zoom figure{cursor:zoom-out}
+#cap{background:#ff7a4d;color:#1c1512;padding:10px 14px;min-height:88px}
+#steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#steps button{font-size:16px}
+#steps [aria-current=true]{background:#ff7a4d;border-color:#ff7a4d;color:#1c1512}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;min-height:48px}
+input{width:100%;height:44px;accent-color:#ff7a4d}
+.foot h2{display:none}
+.foot{display:grid;grid-template-columns:62% 1fr;gap:10px;align-items:center}
+.side{display:grid;gap:5px;font-size:14px;line-height:1.35}
+.bar{display:flex;height:20px;border:2px solid #fdf3df}.bar i{background:#ff7a4d}.bar b{flex:1;background:#7fc4c0}
+.rev{flex-direction:row-reverse}
+.ends{display:grid;gap:3px}.ends span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:#ff7a4d}.ends #fl::before{background:#7fc4c0}
+small{font-size:14px;color:#c9dcd6;display:block}.info{display:grid;gap:8px;align-content:start}
+@media(max-width:759px){main{padding:8px 12px 16px;gap:8px}h1{font-size:19px}.foot{grid-template-columns:60% 1fr;gap:8px}.side{gap:4px;line-height:1.3}.bar{height:18px}.ends{gap:2px}
+#cap{min-height:0;padding:6px 12px;font-size:14px;line-height:1.42}#cap h2{font-size:17px}#cx{min-height:3lh}
+#steps{gap:6px}#steps button,.row button{min-height:44px;padding:3px;font-size:15px}.ctrl label{min-height:40px;margin-top:2px}.ctrl input{height:40px}}
+@media(min-width:760px) and (min-height:521px){main{padding:24px;grid-template-columns:1fr 1fr;gap:14px 24px;grid-template-areas:"h h" "v v" "c c" "s s" "k f" "i f";grid-template-rows:repeat(5,auto) 1fr}header{grid-area:h}.views{grid-area:v}#cap{grid-area:c}#steps{grid-area:s;grid-template-columns:repeat(6,1fr)}.ctrl{grid-area:k}.info{grid-area:i}
+.foot{grid-area:f;grid-template-columns:1fr;align-items:start}.foot h2{display:block}.side{font-size:16px;gap:8px}.bar{height:28px}.ends{display:flex;justify-content:space-between}}
+@media(orientation:landscape) and (max-height:520px){main{padding:8px 12px;gap:12px;max-width:none;grid-template-columns:58% 1fr;align-items:start}header{display:none}.a,.b{display:grid;gap:8px}.a{position:sticky;top:8px}
+.views{grid-template-columns:repeat(2,min(50% - 4px,72svh))}.views.zoom{grid-template-columns:min(100%,92svh)}
+#cap{min-height:0;padding:5px 10px;font-size:14px;line-height:1.4}#cap h2{font-size:17px}#steps button,.row button{font-size:15px;min-height:44px;padding:4px}#steps{gap:6px}.foot{grid-template-columns:55% 1fr}.side{font-size:13px}}
+</style></head><body><main>
+<header><h1>野馬分鬃 1回目</h1><a href="index.html">← 目次</a></header>
+<div class="a">
+<div class="views" id="views">
+<figure tabindex="0" role="button" aria-pressed="false" aria-label="正面の画面を大きくする"><canvas id="c0" width="144" height="148" role="img" aria-label="正面から見た野馬分鬃の動き"></canvas><figcaption>正面 ＋</figcaption></figure>
+<figure tabindex="0" role="button" aria-pressed="false" aria-label="側面の画面を大きくする"><canvas id="c1" width="144" height="148" role="img" aria-label="本人の左側から見た野馬分鬃の動き"></canvas><figcaption>側面 ＋</figcaption></figure>
+</div>
+<div id="cap"><h2 id="ct"></h2><p id="cx"></p></div>
+</div>
+<div class="b">
+<section class="foot">
+<h2>足の運びと体重</h2>
+<canvas id="c2" width="576" height="264" role="img" aria-label="真上から見た左右の足の位置"></canvas>
+<div class="side"><p id="wt"></p><div class="bar" id="bar" role="img"><i id="wr"></i><b></b></div><div class="ends" id="ends"><span id="fr"></span><span id="fl"></span></div></div>
+</section>
+<div id="steps"></div>
+<section class="ctrl">
+<div class="row"><button id="play">止める</button><button id="flip" aria-pressed="false">左右反転</button></div>
+<label for="speed">速さ<input id="speed" type="range" min="0.4" max="2" step="0.2" value="1"><output id="out">1.0倍</output></label>
+</section>
+<div class="info">
+<a href="index.html">← 24式の目次へ戻る</a>
+<small id="note"></small>
+<small>側面は、本人の左側から見た姿です。正面か側面の画面を押すと、大きくなります。もう一度押すと2画面に戻ります。</small>
+<small>足の図は真上から見た形で、下が正面です。塗った所と「全体・かかと・つま先」の文字が床に着いている部分、丸は体重の中心です。歩幅、体重の割合、細かな角度は目安です。</small>
+</div>
+</div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),W=144,H=148,TAU=Math.PI*2,R=Math.PI/180;
+const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+let buf;const put=(x,y,c)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<W&&y<H){const i=(y*W+x)*4;buf[i]=c[0];buf[i+1]=c[1];buf[i+2]=c[2];buf[i+3]=255}};
+const disc=(x,y,r,c)=>{for(let j=Math.floor(y-r);j<=y+r;j++)for(let i=Math.floor(x-r);i<=x+r;i++)if((i+.5-x)**2+(j+.5-y)**2<=r*r)put(i,j,c)};
+const line=(a,b,r1,r2,c)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]))*2+1;for(let i=0;i<=n;i++){const k=i/n;disc(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,r1+(r2-r1)*k,c)}};
+const INK=hex('#17303a'),WHITE=hex('#fffaf0'),SH=hex('#c3cfd6'),SKIN=hex('#f0b98d'),PALM=hex('#ffd9b3'),SK2=hex('#d08f68'),HAIR=hex('#33323c'),RED=hex('#e8573a');
+// 背景は無地。床だけを描く
+const BG=(()=>{buf=new Uint8ClampedArray(W*H*4);const wall=hex('#8fb3b1'),edge=hex('#7fa866'),floor=hex('#47775a');
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)put(x,y,y<118?wall:y<120?edge:floor);return buf})();
+// 3D: x=人物の左（進む方向）, y=上, z=正面
+const CAM=[{c:1,s:0,x:60},{c:0,s:-1,x:72}];
+let V=CAM[0];const P=p=>[V.x+p[0]*V.c+p[2]*V.s,130-p[1]+dep(p)*.26],dep=p=>p[2]*V.c-p[0]*V.s;
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b,k=1)=>a.map((v,i)=>v+b[i]*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const ik=(a,t,l1,l2,pole)=>{let d=sub(t,a),L=Math.hypot(...d),u=nrm(d);L=Math.min(L,l1+l2-.2);const e=add(a,u,L),x=(l1*l1-l2*l2+L*L)/(2*L),h=Math.sqrt(Math.max(0,l1*l1-x*x));const q=nrm(sub(pole,u.map(v=>v*dot(pole,u))));return[add(add(a,u,x),q,h),e]};
+const rot=(x,z,a)=>[x*Math.cos(a)+z*Math.sin(a),z*Math.cos(a)-x*Math.sin(a)];
+// 動き。各行は [秒, 値…]。手は体の向きを基準にした位置（高さだけ床から）
+const END=14,LEN=14.8;
+const K={
+ p:[[1.2,0,51,-4],[2.6,-5,50.4,-5],[4.4,-9,50,-6],[8.5,-9,50,-6],[10.1,-.5,50,-7],[12.2,6,50,-8]],
+ hip:[[1.2,0],[4.4,-25],[5,-25],[7.3,40],[8.5,40],[10.1,60],[12.2,80]],
+ tor:[[1.2,0],[4.4,-40],[5,-40],[7.3,52],[8.5,52],[10.1,65],[12.2,76]],
+ look:[[1.2,0],[4.4,-38],[5,-38],[7.3,50],[8.5,58],[10.6,87],[12.2,90]],
+ hr:[[1.2,-13,56,18],[2.7,-22,65,17],[4.4,-5,73,22],[5,-5,73,22],[8.5,-7,72.5,21.8],[10.1,-10,69,20],[11.2,-16,60,15.5],[12.2,-22,52,10]],
+ qr:[[1.2,.1,.05,1],[2.7,-.1,.3,.9],[4.4,.85,.05,.5],[5,.85,.05,.5],[8.5,.6,.3,.7],[10.1,.25,.6,.7],[11.2,.1,.3,.9],[12.2,.1,.05,1]],
+ nr:[[1.2,0,-1,0],[2.7,.3,-.9,.1],[5,0,-1,.1],[10.1,.2,-.6,.7],[11.2,.1,-.8,.4],[12.2,0,-1,0]],
+ hl:[[1.2,13,56,18],[2.7,13,49,17],[4.4,-4,53,17],[5,-4,53,17],[8.5,-3,60,19],[10.1,0,69,22],[11.2,6.5,79,25.5],[12.2,13,86.5,28]],
+ ql:[[1.2,-.1,.05,1],[2.7,-.5,-.2,.8],[4.4,-.85,0,.5],[5,-.85,0,.5],[10.1,-.7,.15,.6],[12.2,-.1,.45,.85]],
+ nl:[[1.2,0,-1,0],[2.7,-.7,-.3,-.2],[4.4,0,1,0],[5,0,1,0],[10.1,-.15,.8,-.5],[12.2,-.55,.7,-.4]],
+ // 左足: かかとx, かかとz, 床からの高さ, 向き, 傾き（＋つま先が上 −かかとが上）
+ fl:[[2.5,9,-2,0,0,0],[3.1,7,-2,.6,0,-30],[3.7,3,-1,1.6,0,-24],[4.4,0,-1,0,0,-34],[5,0,-1,0,0,-34],[5.6,3,-5,3,18,-14],[6.6,12,-13,3.5,70,14],[7.3,18,-16,0,90,30],[8.5,18,-16,0,90,0]],
+ // 右足: つま先は動かさず、向きだけ（かかとが外へ出る）
+ ry:[[10.2,0],[12.2,45]],
+ // 脚の長さの補正: 小さいほどひざの曲がりがゆるむ（右 rl、左 ll）
+ rl:[[1.2,.95],[12.2,.95]],
+ ll:[[5,.95],[6.8,1],[8.5,1],[10.1,.95]],
+ w:[[1.2,50],[3,8],[4.4,4],[8.5,4],[10.1,42],[12.2,70]]};
+const at=(k,t)=>{const n=k.length;if(t<=k[0][0])return k[0].slice(1);if(t>=k[n-1][0])return k[n-1].slice(1);
+ let i=0;while(t>k[i+1][0])i++;const h=k[i+1][0]-k[i][0],u=(t-k[i][0])/h;
+ return k[i].slice(1).map((_,j)=>{j++;const sl=m=>(k[m+1][j]-k[m][j])/(k[m+1][0]-k[m][0]),tan=m=>{if(m<1||m>n-2)return 0;const a=sl(m-1),b=sl(m);return a*b<=0?0:2*a*b/(a+b)};
+  const a=k[i][j],b=k[i+1][j];return a*(1+2*u)*(1-u)**2+b*u*u*(3-2*u)+h*(tan(i)*u*(1-u)**2+tan(i+1)*u*u*(u-1))})};
+const FL=10,foot=(hx,hz,y,yaw,pit)=>{const d=[Math.sin(yaw),0,Math.cos(yaw)],c=Math.cos(pit),s=Math.sin(Math.abs(pit)),b=1.5+y;let he=[hx,b,hz],to;
+ if(pit>=0)to=[hx+d[0]*FL*c,b+FL*s,hz+d[2]*FL*c];else{to=[hx+d[0]*FL,b,hz+d[2]*FL];he=[to[0]-d[0]*FL*c,b+FL*s,to[2]-d[2]*FL*c]}
+ return{he,to,d,yaw,y,pit,an:add(add(he,d,2),[0,3.2,0])}};
+const pose=t=>{const p=at(K.p,t),tor=at(K.tor,t)[0]*R,L=at(K.fl,t),ry=at(K.ry,t)[0]*R;
+ const hand=v=>{const r=rot(v[0],v[2],tor);return[p[0]+r[0],v[1],p[2]+r[1]]},dir=v=>{const r=rot(v[0],v[2],tor);return nrm([r[0],v[1],r[1]])};
+ return{p,tor,hip:at(K.hip,t)[0]*R,look:at(K.look,t)[0]*R,w:at(K.w,t)[0]/100,
+  fl:foot(L[0],L[1],L[2],L[3]*R,L[4]*R),fr:foot(-9-Math.sin(ry)*FL,8-Math.cos(ry)*FL,0,ry,0),
+  hl:hand(at(K.hl,t)),hr:hand(at(K.hr,t)),ql:dir(at(K.ql,t)),qr:dir(at(K.qr,t)),nl:dir(at(K.nl,t)),nr:dir(at(K.nr,t))}};
+const S=30,render=(view,t)=>{V=CAM[view];const o=pose(t);buf=new Uint8ClampedArray(BG);
+ const at3=(x,y,z,a)=>{const r=rot(x,z,a);return[o.p[0]+r[0],o.p[1]+y,o.p[2]+r[1]]};
+ const mid=P([(o.p[0]*2+o.fl.he[0]+o.fr.he[0])/4,0,2]),sw=view?24:32;for(let j=-4;j<=4;j++)for(let i=-sw;i<=sw;i++)if((i/sw)**2+(j/4.5)**2<1&&(Math.abs(j)<3||(i+j)%2))put(mid[0]+i,mid[1]+j,hex('#2b5546'));
+ for(let n=22;n>0;n--){const u=t-n*.085;if(u<1.2)continue;const q=pose(u);for(const h of[q.hl,q.hr]){const s=P(h);disc(s[0],s[1],n<8?1.6:n<15?1.1:.6,hex(n<8?'#fff3d0':n<15?'#ffb27d':'#ff7a4d'))}}
+ const parts=[],pd=dep(o.p);
+ const leg=(sg,f,kl=1)=>{const hp=at3(sg*5,0,0,o.hip),[k,a]=ik(hp,f.an,27*kl,26*kl,[f.d[0]+sg*.2*Math.cos(o.hip),0,f.d[2]-sg*.2*Math.sin(o.hip)]);
+  parts.push([dep(f.he)-pd-40,()=>{const A=P(hp),B=P(k),C=P(add(a,[0,1.5,0])),D=P(f.he),E=P(f.to);
+   line(D,E,3.4,3.1,INK);line(D,E,2,1.8,HAIR);
+   line(A,B,7.4,6.6,INK);line(B,C,6.6,5.4,INK);line(A,B,6.3,5.5,SH);line(B,C,5.5,4.3,SH);
+   line([A[0]+1.2,A[1]],[B[0]+1.4,B[1]-1],4.6,4,WHITE);line([B[0]+1.4,B[1]-1],[C[0]+1.1,C[1]],4,2.8,WHITE)}])};
+ leg(1,o.fl,at(K.ll,t)[0]);leg(-1,o.fr,at(K.rl,t)[0]);
+ parts.push([0,()=>{
+  const row=(k,e,dx,c)=>{const a=o.hip+(o.tor-o.hip)*k,r=rot(1,0,a),ax=r[0]*V.c+r[1]*V.s,n=1-Math.sin(k*Math.PI)*.12,w=Math.hypot((11.2+k*2)*n*ax,7.6*Math.sqrt(Math.max(0,1-ax*ax)))-4.2,m=P(at3(0,-5+k*(S+5),0,a));line([m[0]-w+dx,m[1]],[m[0]+w+dx*.4,m[1]],4.2+e,4.2+e,c)};
+  for(const[e,dx,c]of[[1.1,0,INK],[0,0,SH],[-1.2,2,WHITE]])for(let k=0;k<=1;k+=.03)row(k,e,dx,c);
+  const n=P(at3(0,S+6,0,o.tor)),nb=P(at3(0,S,0,o.tor));line(nb,n,3.8,3.4,INK);line(nb,n,2.7,2.5,SK2);
+  const vis=a=>{const r=rot(0,1,a);return r[1]*V.c-r[0]*V.s};
+  for(let y=-6;y<S;y++){const a=o.hip+(o.tor-o.hip)*(y+6)/(S+6);if(vis(a)>.05&&y%2){const b=P(at3(0,y,7,a));put(b[0],b[1],SH)}}
+  if(vis(o.tor)>.05)for(let i=0;i<5;i++){const b=P(at3(0,S-2-i*6.5,7,o.tor));put(b[0]-1,b[1],RED);put(b[0],b[1],RED);put(b[0]+1,b[1],RED)}
+  // 頭: 球の表面ごとに髪と顔を塗り分け、どの向きでも崩れないようにする
+  const a=o.look,hd=at3(0,S+14,0,o.tor),c=P(hd),fx=Math.sin(a)*V.c+Math.cos(a)*V.s,fz=Math.cos(a)*V.c-Math.sin(a)*V.s;
+  line([c[0],c[1]-1],[c[0],c[1]+2],8.6,7.4,INK);
+  for(let y=-9;y<=9;y++)for(let x=-8;x<=8;x++){const nx=(x+.5)/7.5,ny=-(y+.5)/8.7,q=1-nx*nx-ny*ny;if(q<0)continue;const nz=Math.sqrt(q),f=nx*fx+nz*fz,s=nx*fz-nz*fx;
+   put(c[0]+x,c[1]+y,f>(ny>.42?9:ny>.1?.3:.12)-(ny<-.55?.1:0)&&!(ny>.2&&Math.abs(s)>.72)?SKIN:Math.abs(f)<.17&&ny<.1&&ny>-.3&&Math.abs(s)>.6?SK2:HAIR)}
+  const F=(x,y,z)=>{const r=rot(x,z,a);const p=[hd[0]+r[0],hd[1]+y,hd[2]+r[1]];return[P(p),dep(p)-dep(hd)]};
+  const dotAt=(x,y,z,f,lim=.6)=>{const[q,d]=F(x,y,z);if(d>lim)f(Math.floor(q[0]),Math.floor(q[1]-d*.26))};
+  for(const s of[-1,1]){dotAt(s*2.9,-.5,6,(x,y)=>{put(x,y,INK);put(x,y+1,INK)},1.2);dotAt(s*2.9,2.5,6,(x,y)=>{put(x,y,HAIR);if(fz>.4)put(x+1,y,HAIR)},1.2)}
+  dotAt(0,-5,6,(x,y)=>{put(x,y,SK2);if(fz>.4)put(x-1,y,SK2)},-.8);dotAt(0,-2.2,7.2,(x,y)=>put(x,y,SK2),-.8);if(Math.abs(fz)<.5){const[q]=F(0,-2,7.8);put(q[0],q[1],SKIN)}
+ }]);
+ const arm=(sg,h,q,n)=>{const s=at3(sg*10,S-1,0,o.tor),r=rot(sg*.8,-.1,o.tor),[e,w]=ik(s,h,18,18,[r[0],-1,r[1]]);
+  const key=(dep(s)+dep(e)+dep(w)*2)/4-pd;
+  parts.push([key>0?20+key:-10+key*.1,()=>{const A=P(s),B=P(e),C=P(w),D=P(add(w,q,7.5)),th=cross(q,n).map(v=>v*-sg),T0=P(add(w,q,2)),T1=P(add(add(w,q,4),nrm(th),4)),col=dep(n)>.25||n[1]>.6?PALM:SKIN;
+   const hd=()=>{line(T0,T1,2.1,1.8,INK);line(C,D,3.6,2.8,INK);line(T0,T1,1.1,.9,SKIN);line(C,D,2.5,1.7,col)};const fr=dep(q)>-.2;if(!fr)hd();
+   line(A,B,5.2,4.7,INK);line(B,C,4.7,4,INK);line(A,B,4.1,3.6,SH);line(B,C,3.6,2.9,SH);
+   line([A[0]+.8,A[1]-.9],[B[0]+.8,B[1]-.9],3,2.7,WHITE);line([B[0]+.8,B[1]-.9],[C[0]+.6,C[1]-.8],2.7,2,WHITE);if(fr)hd()}])};
+ arm(1,o.hl,o.ql,o.nl);arm(-1,o.hr,o.qr,o.nr);
+ parts.sort((a,b)=>a[0]-b[0]).forEach(p=>p[1]());return buf};
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const ctx=[0,1,2].map(i=>$('c'+i).getContext('2d'));
+const draw=t=>{for(const v of[0,1]){let b=render(v,Math.min(t,END));if(t>END){const k=(t-END)/(LEN-END)*16,s=render(v,0);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(BAY[y%4*4+x%4]<k){const i=(y*W+x)*4;b[i]=s[i];b[i+1]=s[i+1];b[i+2]=s[i+2]}}ctx[v].putImageData(new ImageData(b,W,H),0,0)}};
+// 真上から見た足
+let flip=false;const RC='#ff7a4d',LC='#7fc4c0';
+const contact=f=>f.y>.5?0:f.pit>.12?1:f.pit<-.12?2:3,CN=['浮く','かかと','つま先','全体'];
+const plan=t=>{const o=pose(t>(END+LEN)/2?0:Math.min(t,END)),g=ctx[2],k=4,X=x=>{const v=112+x*k;return flip?288-v:v},Y=z=>84+z*k;
+ g.setTransform(2,0,0,2,0,0);g.fillStyle='#1b454d';g.fillRect(0,0,288,132);g.fillStyle='#2f5a61';for(let x=8;x<288;x+=16)for(let y=2;y<132;y+=16)g.fillRect(x,y,2,2);
+ for(const[f,c,n]of[[o.fr,RC,'右'],[o.fl,LC,'左']]){const ct=contact(f),hx=f.pit<0?f.to[0]-f.d[0]*FL:f.he[0],hz=f.pit<0?f.to[2]-f.d[2]*FL:f.he[2];
+  const inside=(x,z,e)=>{const a=(x-hx)*f.d[0]+(z-hz)*f.d[2],b=(x-hx)*f.d[2]-(z-hz)*f.d[0],w=(a<4?2:2+(a-4)*.16)+e;return a>-2.2-e&&a<10.8+e&&Math.abs(b)<w*Math.min(1,Math.sqrt(Math.max(0,a+2.2+e))*.8,Math.sqrt(Math.max(0,10.8+e-a))*.7)?a+99:0};
+  for(let y=0;y<132;y+=2)for(let sx=0;sx<288;sx+=2){const x=((flip?287-sx:sx+1)-112)/k,z=(y+1-84)/k,a=inside(x,z,.5);if(!a)continue;const q=inside(x,z,-.1),on=ct==3||ct==1&&a-99<3||ct==2&&a-99>6.5;g.fillStyle=q?(on?c:'#1b454d'):'#fdf3df';g.fillRect(sx,y,2,2)}
+  g.font='20px DotGothic16,sans-serif';g.textAlign='center';g.fillStyle='#fdf3df';
+  if(n=='右')g.fillText('右',X(-22),Y(5));else g.fillText('左',X(hx+f.d[0]*14.5+(1-f.d[0])*6.5),Y(hz+f.d[2]*7.5+f.d[0]*1.8));}
+ const m=f=>f.pit>.12?add(f.he,[0,0,0]):f.pit<-.12?f.to:add(f.he,f.d,5),c=mix(m(o.fr),m(o.fl),o.w),cx=Math.round(X(c[0])/2)*2,cy=Math.round(Y(c[2])/2)*2;
+ for(let j=-8;j<=8;j+=2)for(let i=-8;i<=8;i+=2){const d=Math.hypot(i,j);if(d<9){g.fillStyle=d>6?'#12343c':'#fffaf0';g.fillRect(cx+i-1,cy+j-1,2,2)}}
+ g.font='17px DotGothic16,sans-serif';g.fillStyle='#fdf3df';
+ // 右かかとの後ろから左足の側面までの間隔（足の長さ約25cmとして約17cm）
+ if(t>=7.3&&t<8.7){const a=Y(-4.2),b=Y(-13.4),x=Math.round(X(4));g.fillStyle='#ffd27a';for(let u=-6;u<16;u+=2)g.fillRect(X(u)-2,a,4,1);for(let u=1;u<24;u+=2)g.fillRect(X(u)-2,b,4,1);g.fillRect(x-1,b,2,a-b);g.textAlign=flip?'right':'left';g.fillText('約15〜20cm',X(6),(a+b)/2+7);g.textAlign='center';g.fillStyle='#fdf3df'}
+ g.fillText(flip?'← 進む方向':'進む方向 →',X(31),124);
+ $('fr').textContent='右足：'+CN[contact(o.fr)];$('fl').textContent='左足：'+CN[contact(o.fl)];$('wr').style.width=(1-o.w)*100+'%';
+ const w=o.w,s=w<.12?'ほぼ右足':w<.38?'右足が主':w<.6?'左右両方':'左足が主';$('wt').textContent='体重：'+s;$('bar').setAttribute('aria-label','体重：'+s)};
+// 場面: 始まり, 止める時刻, ボタン, 見出し, 解説, （あれば）ここまで動かして止める
+const ST=[
+ [0,.6,'はじめ','はじめの姿勢','正面を向き、足は肩幅。ひざをゆるめ、両手はお腹の高さで手のひらを下へ。'],
+ [1.2,4.6,'① 抱える','① ボールを抱える','体重を右足に移しながら体を右へ回し、左足を寄せる。右手は胸の前で下向き、左手はその下で上向き。目は右手へ。'],
+ [5,7.3,'② かかと','② 左足をかかとから着く','右足を軸に体を左へ回す。左足を出すと同時に両手を分け始め、かかとから着く。横の間は15〜20cm。目は右手の先。'],
+ [7.4,8.5,'② つま先','② 軸足を保ってつま先を着く','体重は右足に残し、腰の位置を動かさずに、左のつま先を静かに下ろす。両手は止めずに分けていく。'],
+ [8.6,8.5,'③ 送る','③ 体重を前へ送る','止まらずに体重を左足へ送る。両手を上下に分けながら右脚を伸ばし（ひざは若干ゆるめる）、かかとを蹴り出す。',12.6],
+ [12.1,13,'③ 弓歩','③ 弓歩（ゴンブー）の完成','左手は顔の前で斜め上向き、右手は腰の横で下向き。左ひざはつま先を越えない。目は左手の先。手足が同時に決まる。']];
+let t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,cur=-1,till=0;
+$('steps').innerHTML=ST.map(s=>`<button>${s[2]}</button>`).join('');const B=[...$('steps').children];
+const show=()=>{draw(t);plan(t);let i=ST.length-1;while(i&&t<ST[i][0])i--;if(till&&t<ST[4][0])i=4;if(t>(END+LEN)/2)i=0;if(i!=cur){cur=i;$('ct').textContent=ST[i][3];$('cx').textContent=ST[i][4];B.forEach((b,j)=>b.setAttribute('aria-current',j==i))}};
+const ui=()=>{$('play').textContent=run?'止める':'動かす';$('flip').setAttribute('aria-pressed',flip);for(const i of[0,1])$('c'+i).style.transform=flip?'scaleX(-1)':'';for(const i of['ends','bar'])$(i).classList.toggle('rev',flip);
+ $('note').textContent=flip?'左右反転中です。鏡を見るように動けます。解説の左右は、ご自分の左右としてそのまま読めます。':'解説の左右は、本人から見た向きです。「③ 送る」を押すと、つま先が着いた姿勢から弓歩の完成まで動いて止まります。'};
+B.forEach((b,j)=>b.onclick=()=>{t=ST[j][1];till=ST[j][5]||0;run=!!till;ui();show()});
+const FG=[...$('views').children],FN=['正面','側面'];
+FG.forEach((f,j)=>{const z=()=>{const on=!f.classList.contains('on');FG.forEach((e,i)=>{const v=on&&i==j;e.classList.toggle('on',v);e.setAttribute('aria-pressed',v);e.lastElementChild.textContent=FN[i]+(v?' − 戻す':' ＋')});$('views').classList.toggle('zoom',on)};f.onclick=z;f.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();z()}}});
+$('play').onclick=()=>{run=!run;if(run&&till&&t>=till)till=0;ui()};$('flip').onclick=()=>{flip=!flip;ui();show()};
+$('speed').oninput=e=>$('out').textContent=(+e.target.value).toFixed(1)+'倍';
+const loop=n=>{const d=n-last;if(d>=80){last=n;if(run){t=(t+Math.min(d,200)/1000*$('speed').value)%LEN;if(till&&t>=till){t=till;till=0;run=false;ui()}show()}}requestAnimationFrame(loop)};
+ui();show();document.fonts?.ready.then(show);requestAnimationFrame(loop);
+}</script></body></html>
