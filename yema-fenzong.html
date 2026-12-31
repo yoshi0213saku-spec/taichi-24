@@ -26,7 +26,7 @@ figure{margin:0;position:relative;cursor:zoom-in}
 #cap{background:#ff7a4d;color:#1c1512;padding:10px 14px;min-height:88px}
 #steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#steps button{font-size:16px}#steps.s7{grid-template-columns:repeat(12,1fr)}.s7 button{grid-column:span 4}.s7 button:nth-child(n+4){grid-column:span 3}
 #steps [aria-current=true]{background:#ff7a4d;border-color:#ff7a4d;color:#1c1512}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;min-height:48px}
 input{width:100%;height:44px;accent-color:#ff7a4d}
 #c2{image-rendering:auto}.foot h2{display:none}
@@ -43,8 +43,8 @@ small{font-size:14px;color:#c9dcd6;display:block}#pts{list-style:none;margin:0;p
 @media(orientation:landscape) and (max-height:520px){main{padding:8px 12px;gap:12px;max-width:none;grid-template-columns:58% 1fr;align-items:start}h1{display:none}header{grid-column:1/-1}.md{max-width:none}.a,.b{display:grid;gap:8px}.a{position:sticky;top:8px}
 .views{grid-template-columns:repeat(2,min(50% - 4px,72svh))}.views.zoom{grid-template-columns:min(100%,92svh)}
 #cap{min-height:0;padding:5px 10px;font-size:14px;line-height:1.4}#cap h2{font-size:17px}#steps button,.row button{font-size:15px;min-height:44px;padding:4px}#steps{gap:6px}.foot{grid-template-columns:55% 1fr}.side{font-size:13px}}
-</style></head><body><main>
-<header><h1>野馬分鬃</h1><div class="md" id="md"></div><a href="index.html">目次</a></header>
+#say{border-color:#ff9a75;white-space:nowrap;padding:4px 9px;min-height:40px;font-size:15px;margin-left:auto}header h1{white-space:nowrap}header a{padding-left:4px!important}#voice{width:100%;height:44px;margin-top:4px}#voice[hidden]{display:none}#vm{margin:0;font-size:14px;color:#ffb27d}#vm:empty{display:none}@media(max-width:699px){header{gap:6px!important}header h1{font-size:19px}#say{font-size:14px;padding:4px 7px;min-height:36px}}@media(max-width:699px) and (orientation:portrait){header{flex-wrap:wrap}header .md{order:1;flex:1 0 100%;max-width:none}.md button{min-height:34px}#steps button,.row button{min-height:40px!important}.ctrl label,.ctrl input{min-height:0;height:36px!important}main{gap:6px!important}.ctrl{gap:5px!important}}</style></head><body><main>
+<header><h1>野馬分鬃</h1><div class="md" id="md"></div><button id="say" aria-pressed="false">動作音声解説</button><a href="index.html">目次</a></header>
 <div class="a">
 <div class="views" id="views">
 <figure tabindex="0" role="button" aria-pressed="false" aria-label="正面の画面を大きくする"><canvas id="c0" width="720" height="740" role="img" aria-label="正面から見た野馬分鬃の動き"></canvas><figcaption>正面 ＋</figcaption></figure>
@@ -60,8 +60,9 @@ small{font-size:14px;color:#c9dcd6;display:block}#pts{list-style:none;margin:0;p
 </section>
 <div id="steps"></div>
 <section class="ctrl">
-<div class="row"><button id="play">連続</button><button id="stop">停止</button></div>
+<div class="row"><button id="back"><svg viewBox="0 0 10 10" width=".85em" height=".85em" fill="currentColor" aria-hidden="true" style="vertical-align:-.06em;margin-right:.4em"><path d="M9 0L0 5L9 10Z"/></svg>戻る</button><button id="stop"><svg viewBox="0 0 10 10" width=".85em" height=".85em" fill="currentColor" aria-hidden="true" style="vertical-align:-.06em;margin-right:.4em"><path d="M0 0H10V10H0Z"/></svg>止まる</button><button id="play"><svg viewBox="0 0 10 10" width=".85em" height=".85em" fill="currentColor" aria-hidden="true" style="vertical-align:-.06em;margin-right:.4em"><path d="M1 0L10 5L1 10Z"/></svg>進む</button></div>
 <label for="speed">速さ<input id="speed" type="range" min="0.4" max="2" step="0.2" value="1"><output id="out">1.0倍</output></label>
+<audio id="voice" src="yema-fenzong.mp3" preload="none" controls hidden aria-label="動作音声解説"></audio><p id="vm" role="status"></p>
 </section>
 <div class="info">
 <a href="index.html">← 24式の目次へ戻る</a>
@@ -150,7 +151,7 @@ const hands=t=>{const p=at(K.p,t),a=at(K.tor,t)[0]*R;return['hl','hr'].map(n=>{c
 const render=(c,view,t)=>{G=c;V=CAM[view];CX=at(K.cam,t)[0];const o=pose(t);G.setTransform(5,0,0,5,0,0);
  G.fillStyle='#8fb3b1';G.fillRect(0,0,W,118);G.fillStyle='#7fa866';G.fillRect(0,118,W,2);G.fillStyle='#47775a';G.fillRect(0,120,W,H-120);if(!view){G.fillStyle='#3d6a50';for(let x=-80;x<140;x+=20)G.fillRect(V.x+x-CX,122,1,W)}
  const at3=(x,y,z,a)=>{const r=rot(x,z,a);return[o.p[0]+r[0],o.p[1]+y,o.p[2]+r[1]]};
- const mid=P([(o.p[0]*2+o.fl.he[0]+o.fr.he[0])/4,0,2]);oval(mid[0],mid[1],view?24:32,4.6,'#2b5546');
+ const mid=P([(o.p[0]*2+o.fl.he[0]+o.fr.he[0])/4,0,(o.p[2]*2+o.fl.he[2]+o.fr.he[2])/4+4]);oval(mid[0],mid[1],view?24:32,4.6,'#2b5546');
  for(let n=22;n>0;n--){const u=t-n*.085;if(u<Math.max(1.2,MD[1]))continue;for(const h of hands(u)){const e=P(h);disc(e[0],e[1],n<8?1.4:n<15?1:.6,n<8?'#fff3d0':n<15?'#ffb27d':'#ff7a4d')}}
  const parts=[],pd=dep(o.p);
  const leg=(sg,f,kl)=>{const hp=at3(sg*5,0,0,o.hip),[k,a]=ik(hp,f.an,27*kl,26*kl,[f.d[0]+sg*.2*Math.cos(o.hip),0,f.d[2]-sg*.2*Math.sin(o.hip)]);
@@ -256,18 +257,23 @@ const SS=[[
  [20,21.1,'⑤つま先','⑤ 軸足を保ってつま先を着く','体重は左足に残し、腰の位置を動かさずに、右のつま先を静かに下ろす。両手は止めずに分けていく。'],
  [21.2,21.1,'⑥送る','⑥ 体重を前へ送る','止まらずに体重を右足へ送る。左脚を伸ばし、ひざは若干ゆるめる。1回目と違い、左かかとは蹴り出さない。',25],
  [24.7,25,'⑦弓歩','⑦ 右の弓歩（ゴンブー）の完成','右手は顎の下で斜め上、左手は腰の横で下向き。ひじは背中より内側、ひざはつま先の内側。目は右手の先。手足は同時。']]];
-let t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,cur=-1,part=-1,till=0,ST,B;
+let rev=false,t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,cur=-1,part=-1,till=0,ST,B;
 $('md').innerHTML=MODES.map(m=>`<button>${m[0]}</button>`).join('');const MB=[...$('md').children];
 // いまの回（1回目・2回目）に合わせて、場面のボタンを出す
-const setPart=n=>{part=n;ST=SS[n];cur=-1;$('steps').className=n?'s7':'';$('steps').innerHTML=ST.map(s=>`<button>${s[2]}</button>`).join('');B=[...$('steps').children];B.forEach((b,j)=>b.onclick=()=>{t=ST[j][1];till=ST[j][5]||0;run=!!till;ui();show(till?j:-1)})};
+const setPart=n=>{part=n;ST=SS[n];cur=-1;$('steps').className=n?'s7':'';$('steps').innerHTML=ST.map(s=>`<button>${s[2]}</button>`).join('');B=[...$('steps').children];B.forEach((b,j)=>b.onclick=()=>{t=ST[j][1];till=ST[j][5]||0;rev=false;run=!!till;ui();show(till?j:-1)})};
 const show=(f=-1)=>{draw(t);plan(t);const u=real(t),n=u>=12?1:0;if(n!=part)setPart(n);let i=ST.length-1;while(i&&u<ST[i][0])i--;if(f>=0||till&&u<=ST[SEND()][0])i=SEND();if(i!=cur){cur=i;[...$('pts').children].forEach((e,k)=>e.classList.toggle('on',PT[k][part].includes(i)));$('ct').textContent=ST[i][3];$('cx').textContent=ST[i][4];B.forEach((b,j)=>b.setAttribute('aria-current',j==i))}};
 const SEND=()=>ST.length-2; // 「送る」の番号
-const ui=()=>{$('play').setAttribute('aria-pressed',run&&!till);$('stop').setAttribute('aria-pressed',!run);MB.forEach((b,i)=>b.setAttribute('aria-pressed',MODES[i]==MD))};
-MB.forEach((b,i)=>b.onclick=()=>{MD=MODES[i];t=MD[1];till=0;run=true;ui();show()});
+const ui=()=>{$('play').setAttribute('aria-pressed',run&&!rev);$('back').setAttribute('aria-pressed',run&&rev);$('stop').setAttribute('aria-pressed',!run);MB.forEach((b,i)=>b.setAttribute('aria-pressed',MODES[i]==MD))};
+MB.forEach((b,i)=>b.onclick=()=>{MD=MODES[i];t=MD[1];till=0;rev=false;run=true;ui();show()});
 const FG=[...$('views').children],FN=['正面','側面'];
 FG.forEach((f,j)=>{const z=()=>{const on=!f.classList.contains('on');FG.forEach((e,i)=>{const v=on&&i==j;e.classList.toggle('on',v);e.setAttribute('aria-pressed',v);e.lastElementChild.textContent=FN[i]+(v?' − 戻す':' ＋')});$('views').classList.toggle('zoom',on)};f.onclick=z;f.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();z()}}});
-$('play').onclick=()=>{run=true;till=0;ui()};$('stop').onclick=()=>{run=false;ui()};
+$('back').onclick=()=>{t=t<=MD[1]+.01?MD[2]:Math.min(t,MD[2]);till=0;rev=run=true;ui()};$('play').onclick=()=>{rev=false;run=true;till=0;ui()};$('stop').onclick=()=>{run=false;ui()};
 $('speed').oninput=e=>$('out').textContent=(+e.target.value).toFixed(1)+'倍';
-const loop=n=>{const d=n-last;if(d>=30){last=n;if(run){t+=Math.min(d,200)/1000*$('speed').value;if(t>=MD[2]+HOLD+FADE)t=MD[1];if(till&&t>=till){t=till;till=0;run=false;ui()}show()}}requestAnimationFrame(loop)};
+const loop=n=>{const d=n-last;if(d>=30){last=n;if(run&&rev){t-=Math.min(d,200)/1000*$('speed').value;if(t<=MD[1]){t=MD[1];run=rev=false;ui()}show()}else if(run){t+=Math.min(d,200)/1000*$('speed').value;if(t>=MD[2]+HOLD+FADE)t=MD[1];if(till&&t>=till){t=till;till=0;run=false;ui()}show()}}requestAnimationFrame(loop)};
+{const v=$('voice'),y=$('say'),m=$('vm');
+const st=()=>{const on=!v.paused&&!v.ended;y.setAttribute('aria-pressed',on)};
+const bad=()=>{v.hidden=true;m.textContent='音声が見つかりません。yema-fenzong.mp3 を、このページと同じ場所に入れてください。';st()};
+y.onclick=()=>{if(!v.paused&&!v.ended){v.pause();return}m.textContent='';if(v.error)v.load();v.hidden=false;v.play().then(st,e=>{if(e.name!='AbortError')bad()})};
+for(const e of['play','pause','ended'])v.addEventListener(e,st);v.addEventListener('error',bad)}
 ui();show();document.fonts?.ready.then(show);document.fonts?.load("700 20px 'Zen Kaku Gothic New'",'右左肩幅進む方向').then(show,()=>{});requestAnimationFrame(loop);
 }</script></body></html>
