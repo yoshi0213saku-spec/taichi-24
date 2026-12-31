@@ -26,7 +26,7 @@ figure{margin:0;position:relative;cursor:zoom-in}
 #cap{background:#ff7a4d;color:#1c1512;padding:10px 14px;min-height:88px}
 #steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#steps button{font-size:16px}
 #steps [aria-current=true]{background:#ff7a4d;border-color:#ff7a4d;color:#1c1512}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;min-height:48px}
 input{width:100%;height:44px;accent-color:#ff7a4d}
 #c2{image-rendering:auto}.foot h2{display:none}
@@ -43,8 +43,8 @@ small{font-size:14px;color:#c9dcd6;display:block}#pts{list-style:none;margin:0;p
 @media(orientation:landscape) and (max-height:520px){main{padding:8px 12px;gap:12px;max-width:none;grid-template-columns:58% 1fr;align-items:start}header{display:none}.a,.b{display:grid;gap:8px}.a{position:sticky;top:8px}
 .views{grid-template-columns:repeat(2,min(50% - 4px,72svh))}.views.zoom{grid-template-columns:min(100%,92svh)}
 #cap{min-height:0;padding:5px 10px;font-size:14px;line-height:1.4}#cap h2{font-size:17px}#steps button,.row button{font-size:15px;min-height:44px;padding:4px}#steps{gap:6px}.foot{grid-template-columns:55% 1fr}.side{font-size:13px}}
-</style></head><body><main>
-<header><h1>起勢（チーシー）</h1><a href="index.html">← 目次</a></header>
+#say{border-color:#ff9a75;white-space:nowrap;padding:4px 9px;min-height:40px;font-size:15px;margin-left:auto}header h1{white-space:nowrap}header a{padding-left:4px!important}#voice{width:100%;height:44px;margin-top:4px}#voice[hidden]{display:none}#vm{margin:0;font-size:14px;color:#ffb27d}#vm:empty{display:none}@media(max-width:699px){header{gap:6px!important}header h1{font-size:19px}#say{font-size:14px;padding:4px 7px;min-height:36px}}</style></head><body><main>
+<header><h1>起勢（チーシー）</h1><button id="say" aria-pressed="false">動作音声解説</button><a href="index.html">目次</a></header>
 <div class="a">
 <div class="views" id="views">
 <figure tabindex="0" role="button" aria-pressed="false" aria-label="正面の画面を大きくする"><canvas id="c0" width="720" height="740" role="img" aria-label="正面から見た起勢の動き"></canvas><figcaption>正面 ＋</figcaption></figure>
@@ -60,8 +60,9 @@ small{font-size:14px;color:#c9dcd6;display:block}#pts{list-style:none;margin:0;p
 </section>
 <div id="steps"></div>
 <section class="ctrl">
-<div class="row"><button id="play">連続</button><button id="stop">停止</button></div>
+<div class="row"><button id="back"><svg viewBox="0 0 10 10" width=".85em" height=".85em" fill="currentColor" aria-hidden="true" style="vertical-align:-.06em;margin-right:.4em"><path d="M9 0L0 5L9 10Z"/></svg>戻る</button><button id="stop"><svg viewBox="0 0 10 10" width=".85em" height=".85em" fill="currentColor" aria-hidden="true" style="vertical-align:-.06em;margin-right:.4em"><path d="M0 0H10V10H0Z"/></svg>止まる</button><button id="play"><svg viewBox="0 0 10 10" width=".85em" height=".85em" fill="currentColor" aria-hidden="true" style="vertical-align:-.06em;margin-right:.4em"><path d="M1 0L10 5L1 10Z"/></svg>進む</button></div>
 <label for="speed">速さ<input id="speed" type="range" min="0.4" max="2" step="0.2" value="1"><output id="out">1.0倍</output></label>
+<audio id="voice" src="chishi.mp3" preload="none" controls hidden aria-label="動作音声解説"></audio><p id="vm" role="status"></p>
 </section>
 <div class="info">
 <a href="index.html">← 24式の目次へ戻る</a>
@@ -134,7 +135,7 @@ const hands=t=>{const p=at(K.p,t),a=at(K.tor,t)[0]*R;return['hl','hr'].map(n=>{c
 const render=(c,view,t)=>{G=c;V=CAM[view];const o=pose(t);G.setTransform(5,0,0,5,0,0);
  G.fillStyle='#8fb3b1';G.fillRect(0,0,W,118);G.fillStyle='#7fa866';G.fillRect(0,118,W,2);G.fillStyle='#47775a';G.fillRect(0,120,W,H-120);
  const at3=(x,y,z,a)=>{const r=rot(x,z,a);return[o.p[0]+r[0],o.p[1]+y,o.p[2]+r[1]]};
- const mid=P([(o.p[0]*2+o.fl.he[0]+o.fr.he[0])/4,0,2]);oval(mid[0],mid[1],view?24:32,4.6,'#2b5546');
+ const mid=P([(o.p[0]*2+o.fl.he[0]+o.fr.he[0])/4,0,(o.p[2]*2+o.fl.he[2]+o.fr.he[2])/4+4]);oval(mid[0],mid[1],view?24:32,4.6,'#2b5546');
  for(let n=22;n>0;n--){const u=t-n*.085;if(u<6.4)continue;for(const h of hands(u)){const e=P(h);disc(e[0],e[1],n<8?1.4:n<15?1:.6,n<8?'#fff3d0':n<15?'#ffb27d':'#ff7a4d')}}
  const parts=[],pd=dep(o.p);
  const leg=(sg,f,kl)=>{const hp=at3(sg*5,0,0,o.hip),[k,a]=ik(hp,f.an,27*kl,26*kl,[f.d[0]+sg*.2*Math.cos(o.hip),0,f.d[2]-sg*.2*Math.sin(o.hip)]);
@@ -228,15 +229,20 @@ const ST=[
  [4.65,6.3,'③ 両足','③ 足裏全体で、左右均等に立つ','体重を移しながら左の足裏全体を着け、左右均等に立つ。ひざはわずかにゆるめるだけ。'],
  [6.35,6.4,'④ 上げる','④ 両腕を肩の高さへ','肩をゆるめ、体重を両足のかかとへ乗せる。指と手首が先に動き、肩の高さへ。終わりに手首とひじを沈め、指先はやや上。',9.75],
  [9.9,9.9,'⑤ 沈む','⑤ くわをゆるめて沈む','くわ（股関節）をゆるめて座る。ひざは折らず、くわはかかとの真上。手をお腹の前まで押さえ、腰と同時に終わる。',13.5]];
-let t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,cur=-1,till=0;
+let rev=false,t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,cur=-1,till=0;
 $('steps').innerHTML=ST.map(s=>`<button>${s[2]}</button>`).join('');const B=[...$('steps').children];
 const show=()=>{draw(t);plan(t);let i=ST.length-1;while(i&&t<ST[i][0])i--;if(t>(END+LEN)/2)i=0;if(i!=cur){cur=i;[...$('pts').children].forEach((e,k)=>e.classList.toggle('on',PT[k][0].includes(i)));$('ct').textContent=ST[i][3];$('cx').textContent=ST[i][4];B.forEach((b,j)=>b.setAttribute('aria-current',j==i))}};
-const ui=()=>{$('play').setAttribute('aria-pressed',run&&!till);$('stop').setAttribute('aria-pressed',!run);};
-B.forEach((b,j)=>b.onclick=()=>{t=ST[j][1];till=ST[j][5]||0;run=!!till;ui();show()});
+const ui=()=>{$('play').setAttribute('aria-pressed',run&&!rev);$('back').setAttribute('aria-pressed',run&&rev);$('stop').setAttribute('aria-pressed',!run);};
+B.forEach((b,j)=>b.onclick=()=>{t=ST[j][1];till=ST[j][5]||0;rev=false;run=!!till;ui();show()});
 const FG=[...$('views').children],FN=['正面','側面'];
 FG.forEach((f,j)=>{const z=()=>{const on=!f.classList.contains('on');FG.forEach((e,i)=>{const v=on&&i==j;e.classList.toggle('on',v);e.setAttribute('aria-pressed',v);e.lastElementChild.textContent=FN[i]+(v?' − 戻す':' ＋')});$('views').classList.toggle('zoom',on)};f.onclick=z;f.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();z()}}});
-$('play').onclick=()=>{run=true;till=0;ui()};$('stop').onclick=()=>{run=false;ui()};
+$('back').onclick=()=>{t=t<=0+.01?END:Math.min(t,END);till=0;rev=run=true;ui()};$('play').onclick=()=>{rev=false;run=true;till=0;ui()};$('stop').onclick=()=>{run=false;ui()};
 $('speed').oninput=e=>$('out').textContent=(+e.target.value).toFixed(1)+'倍';
-const loop=n=>{const d=n-last;if(d>=30){last=n;if(run){t=(t+Math.min(d,200)/1000*$('speed').value)%LEN;if(till&&t>=till){t=till;till=0;run=false;ui()}show()}}requestAnimationFrame(loop)};
+const loop=n=>{const d=n-last;if(d>=30){last=n;if(run&&rev){t-=Math.min(d,200)/1000*$('speed').value;if(t<=0){t=0;run=rev=false;ui()}show()}else if(run){t=(t+Math.min(d,200)/1000*$('speed').value)%LEN;if(till&&t>=till){t=till;till=0;run=false;ui()}show()}}requestAnimationFrame(loop)};
+{const v=$('voice'),y=$('say'),m=$('vm');
+const st=()=>{const on=!v.paused&&!v.ended;y.setAttribute('aria-pressed',on)};
+const bad=()=>{v.hidden=true;m.textContent='音声が見つかりません。chishi.mp3 を、このページと同じ場所に入れてください。';st()};
+y.onclick=()=>{if(!v.paused&&!v.ended){v.pause();return}m.textContent='';if(v.error)v.load();v.hidden=false;v.play().then(st,e=>{if(e.name!='AbortError')bad()})};
+for(const e of['play','pause','ended'])v.addEventListener(e,st);v.addEventListener('error',bad)}
 ui();show();document.fonts?.ready.then(show);document.fonts?.load("700 20px 'Zen Kaku Gothic New'",'右左').then(show,()=>{});requestAnimationFrame(loop);
 }</script></body></html>
