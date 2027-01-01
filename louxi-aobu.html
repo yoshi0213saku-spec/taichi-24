@@ -113,7 +113,7 @@ const K={
  tor:[[.8,88],[2,101],[3.8,64],[5.4,46],[7.6,62],[8.8,62],[10.6,78],[12.4,95]],
  look:[[.8,90],[2,92],[3.8,62],[5.4,-14],[7.4,88],[8.8,90],[12.4,90]],
  // 右手: 顔の前 → 右腰の横 → 右斜め後ろ → 耳の横 → 前へ押し出す
- hr:[[.8,-27.5,90,11.5],[2,-3,81,26],[2.9,-6,56,24],[3.8,-16,51,12],[4.6,-26,66,10],[5.4,-36.5,82,13],[6.6,-26,85.5,4],[7.6,-18.5,86,-2],[8.8,-18.5,86,-2],[10.6,-10,82,21],[12.4,-4,78,31]],
+ hr:[[.8,-28.5,93.5,11.5],[2,-3,81,26],[2.9,-6,56,24],[3.8,-16,51,12],[4.6,-26,66,10],[5.4,-36.5,82,13],[6.6,-26,85.5,4],[7.6,-18.5,86,-2],[8.8,-18.5,86,-2],[10.6,-10,82,21],[12.4,-4,78,31]],
  qr:[[.8,-.12,.96,.2],[2,.15,.75,.65],[2.9,.1,-.1,1],[3.8,-.2,-.6,.8],[4.6,-.8,-.05,.55],[5.4,-.78,.55,.3],[6.6,.1,.85,.4],[7.6,.66,.6,.5],[8.8,.66,.6,.5],[10.6,.05,.75,.62],[12.4,0,.9,.38]],
  nr:[[.8,.9,0,-.35],[2,.95,-.1,-.15],[2.9,.6,-.8,0],[3.8,.3,-.8,-.5],[4.6,.2,.6,.6],[5.4,.4,.75,.4],[6.6,.75,.1,.1],[7.6,.8,-.45,.1],[8.8,.8,-.45,.1],[10.6,.2,-.55,.8],[12.4,0,-.35,.95]],
  // 左手: ゆるめる → 顔の前を払う → 右胸の前 → お腹の前 → 左ひざの前を払って左ももの外側
@@ -189,14 +189,14 @@ const render=(c,view,t)=>{G=c;V=CAM[view];CX=at(K.cam,t)[0];CZ=K.cz?at(K.cz,t)[0
  const fw=[Math.sin(o.tor),0,Math.cos(o.tor)],tw=Math.min(1,Math.max(0,(40-Math.abs(o.tor/R-90))/15)),lim0=-1.15+5.2*tw*tw*(3-2*tw);
  const rp=REP(t),tl=t-OFF[rp],slant=(a=>a*a*(3-2*a))(tl<9.52?Math.min(1,Math.max(0,(tl-6.3)/2.02)):Math.max(0,1-(tl-9.52)/1.5));const elbow=(s,h,pole,k=0)=>{const lim=lim0-16*k;const[e,w]=ik(s,h,18,18,pole),u=nrm(sub(w,s)),v=sub(e,s),m=add(s,u,dot(v,u)),a=sub(e,m),b=cross(u,a),z=dot(sub(m,o.p),fw),A=dot(a,fw),B=dot(b,fw);
   if(z+A>=lim)return[e,w];const C=lim-z,rr=Math.hypot(A,B),c=Math.atan2(B,A),d=C>=rr?0:Math.acos(Math.max(-1,C/rr)),f=Math.abs(c-d)<Math.abs(c+d)?c-d:c+d;return[add(add(m,a,Math.cos(f)),b,Math.sin(f)),w]};
- const arm=(sg,h,q,n)=>{const s=at3(sg*9.7,S-2,0,o.tor),r=rot(sg*(.45+.35*Math.min(1,Math.max(0,(t-1.2)/2))),-.1,o.tor),kk=(rp==1?sg>0:sg<0)?slant:0,[e,w]=elbow(s,h,[r[0]*(1-kk)-1.5*kk,-1+.75*kk,r[1]*(1-kk)-sg*.95*kk],kk),key=(dep(s)+dep(e)+dep(w)*2)/4-pd;
+ const arm=(sg,h,q,n)=>{const hk=sg<0?(a=>1-a*a*(3-2*a))(Math.min(1,Math.max(0,(t-.8)/1.2))):0,s=at3(sg*9.7,S-2+1.4*hk,0,o.tor),r=rot(sg*(.45+.35*Math.min(1,Math.max(0,(t-1.2)/2))),-.1,o.tor),kk=(rp==1?sg>0:sg<0)?slant:0,[e,w]=elbow(s,h,mix([r[0]*(1-kk)-1.5*kk,-1+.75*kk,r[1]*(1-kk)-sg*.95*kk],(l=>[l[0],-.85,l[1]])(rot(-.95,.25,o.tor)),hk),kk),key=(dep(s)+dep(e)+dep(w)*2)/4-pd;
   parts.push([key>0?20+key:-10+key*.1,()=>{const A=P(s),B=P(e),C=P(w),th=nrm(cross(q,n).map(v=>v*-sg)),pt=(a,b)=>P(add(add(w,q,a),th,b)),palm=dep(n)>.2,col=palm?PALM:SKIN;
    const F=[1.55,.52,-.52,-1.55],len=[7.3,8,7.6,6.5];
    const hd=()=>{const all=(g,c)=>{line(C,pt(1,0),1.9+g,1.9+g,c);line(pt(2.2,1.1),pt(2.2,-1.1),1.6+g,1.6+g,c);F.forEach((b,i)=>line(pt(3,b),pt(len[i],b*1.05),.72+g,.6+g,c));line(pt(1.2,1.2),pt(4.4,3.7),.95+g,.7+g,c)};all(.85,INK);all(0,col);
     if(Math.abs(dep(n))>.25)for(const b of[1.03,0,-1.03])pen([pt(3.6,b),pt(6.4,b)],.28,SK2);if(palm)pen([pt(1.2,.9),pt(2.6,.2),pt(3,-1.3)],.35,SK2)};
    const fr=dep(q)>-.2||q[1]>.5;if(!fr)hd();
    line(A,B,5,4.5,INK);line(A,B,4.1,3.6,SH);line([A[0]+.7,A[1]-.7],[B[0]+.7,B[1]-.7],3.2,2.8,WHITE);
-   const J=P(at3(sg*7,S-2.6,0,o.tor)),up=P(at3(sg*8,S-5,0,o.tor));line(A,J,4.1,3.9,WHITE);line(J,up,3.9,3.6,WHITE);
+   const J=P(at3(sg*7,S-2.6+1.2*hk,0,o.tor)),up=P(at3(sg*8,S-5+hk,0,o.tor));line(A,J,4.1,3.9,WHITE);line(J,up,3.9,3.6,WHITE);
    line(B,C,4.5,3.8,INK);const bk=[B[0]+(A[0]-B[0])*.3,B[1]+(A[1]-B[1])*.3];line(bk,B,3.72,3.6,SH);line(B,C,3.6,2.9,SH);
    line([bk[0]+.7,bk[1]-.7],[B[0]+.7,B[1]-.7],2.9,2.8,WHITE);line([B[0]+.7,B[1]-.7],[C[0]+.5,C[1]-.6],2.8,2.1,WHITE);if(fr)hd()}])};
  arm(1,o.hl,o.ql,o.nl);arm(-1,o.hr,o.qr,o.nr);
